@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package com.example.grpc.fund;
+
+import "google/protobuf/field_mask.proto";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.fund";
+option java_outer_classname = "FundProto";
+
+// The Fund message with exactly 20 fields as required by specifications.
+message Fund {
+  string fund_id = 1;              // Unique identifier of the fund
+  string name = 2;                 // Name of the fund (e.g. Vanguard S&P 500 ETF)
+  string ticker = 3;               // Ticker symbol (e.g. VOO)
+  string asset_class = 4;          // Asset class (e.g. Equity, Fixed Income)
+  double net_asset_value = 5;      // Net Asset Value (NAV)
+  string currency = 6;             // Base currency (e.g. USD)
+  string manager = 7;              // Fund manager/management company
+  string custodian = 8;            // Custodian bank
+  string country = 9;              // Country of domicile
+  double expense_ratio = 10;       // Annual expense ratio percentage
+  double total_assets = 11;        // Total assets under management (AUM) in millions
+  string status = 12;              // Fund status (e.g. ACTIVE, SUSPENDED)
+  string inception_date = 13;      // Inception date (YYYY-MM-DD)
+  double ytd_return = 14;          // Year-to-date return percentage
+  double one_year_return = 15;     // 1-year annual return percentage
+  double three_year_return = 16;   // 3-year annual return percentage
+  double five_year_return = 17;    // 5-year annual return percentage
+  string risk_profile = 18;        // Risk profile (e.g. LOW, MEDIUM, HIGH)
+  double min_investment = 19;      // Minimum initial investment
+  double max_investment = 20;      // Maximum investment limit
+}
+
+// Request and Response definitions for CRUD operations
+
+message CreateFundRequest {
+  Fund fund = 1;
+  google.protobuf.FieldMask field_mask = 2; // Fields to include in the response
+}
+
+message CreateFundResponse {
+  Fund fund = 1;
+}
+
+message GetFundRequest {
+  string fund_id = 1;
+  google.protobuf.FieldMask field_mask = 2; // Fields to include in the response
+}
+
+message GetFundResponse {
+  Fund fund = 1;
+}
+
+message UpdateFundRequest {
+  Fund fund = 1;
+  google.protobuf.FieldMask field_mask = 2; // Fields to update in store, and return in response
+}
+
+message UpdateFundResponse {
+  Fund fund = 1;
+}
+
+message DeleteFundRequest {
+  string fund_id = 1;
+  google.protobuf.FieldMask field_mask = 2; // Fields to include in the response
+}
+
+message DeleteFundResponse {
+  Fund fund = 1;
+}
+
+// Service definition exposing CRUD endpoints
+service FundService {
+  rpc CreateFund (CreateFundRequest) returns (CreateFundResponse);
+  rpc GetFund (GetFundRequest) returns (GetFundResponse);
+  rpc UpdateFund (UpdateFundRequest) returns (UpdateFundResponse);
+  rpc DeleteFund (DeleteFundRequest) returns (DeleteFundResponse);
+}
